@@ -1,0 +1,6 @@
+/target
+*.secret
+.env
+credentials.*
+*.pypirc
+Cargo.lock

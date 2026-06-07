@@ -1,0 +1,12 @@
+[package]
+name = "exponential_family"
+version = "0.1.0"
+edition = "2024"
+description = "Exponential family distributions: sufficient statistics, natural parameters, log-partition functions, and information geometry"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/exponential-family"
+keywords = ["statistics", "exponential-family", "information-geometry", "probability"]
+categories = ["mathematics", "science"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
