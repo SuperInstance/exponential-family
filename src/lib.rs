@@ -14,14 +14,18 @@
 
 pub mod entropy;
 pub mod family;
+pub mod fitting;
 pub mod moment;
 pub mod natural_param;
 pub mod partition;
+pub mod sampling;
 pub mod sufficient_stat;
 
 pub use entropy::FamilyEntropy;
 pub use family::{DistributionFamily, ExponentialFamily};
+pub use fitting::MleFit;
 pub use moment::MomentMap;
 pub use natural_param::NaturalParameter;
 pub use partition::LogPartition;
+pub use sampling::DistributionSampler;
 pub use sufficient_stat::SufficientStatistic;

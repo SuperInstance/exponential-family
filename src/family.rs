@@ -210,7 +210,7 @@ impl ExponentialFamily for Bernoulli {
     }
 
     fn base_measure(_x: &Self::Obs) -> f64 {
-        1.0 // h(x) = 1
+        0.0 // h(x) = 1, in log-space = ln(1) = 0
     }
 
     fn natural_param(&self) -> Self::NaturalParam {
@@ -454,19 +454,30 @@ impl ExponentialFamily for Categorical {
             .ln()
     }
 
-    fn sufficient_statistic(_x: &Self::Obs) -> Self::SufficientStat {
-        // One-hot encoding — caller must know k
+    fn sufficient_statistic(x: &Self::Obs) -> Self::SufficientStat {
+        // Minimal indicator (length 1) — for proper one-hot with known k,
+        // use the SufficientStatistic trait with (obs, k) tuple
         CategoricalSuffStat {
-            indicators: vec![0.0], // placeholder; use SufficientStatistic trait for proper impl
+            indicators: vec![if *x == 0 { 1.0 } else { 0.0 }],
         }
     }
 
     fn base_measure(_x: &Self::Obs) -> f64 {
-        1.0
+        0.0 // h(x) = 1, in log-space = ln(1) = 0
     }
 
     fn natural_param(&self) -> Self::NaturalParam {
         self.to_natural()
+    }
+
+    fn log_prob(&self, x: &Self::Obs) -> f64 {
+        // Direct computation: log p(x) = log probs[x]
+        // This avoids the sufficient_statistic issue (can't produce proper one-hot without k)
+        if *x < self.probs.len() && self.probs[*x] > 0.0 {
+            self.probs[*x].ln()
+        } else {
+            f64::NEG_INFINITY
+        }
     }
 
     fn dot(theta: &Self::NaturalParam, stat: &Self::SufficientStat) -> f64 {
